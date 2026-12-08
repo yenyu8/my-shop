@@ -1,0 +1,14 @@
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+[submodule]
+	active = .
+[submodule "app/Library/Gateway"]
+	url = https://github.com/Tai7sy/card-gateway.git
+[remote "origin"]
+	url = https://github.com/yenyu8/my-shop.git
+	fetch = +refs/heads/*:refs/remotes/origin/*

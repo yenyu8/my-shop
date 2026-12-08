@@ -1,0 +1,6 @@
+添加 Railway 部署配置
+
+- Dockerfile.railway: PHP + Nginx 合并（单容器）
+- railway.conf: Railway 专用 Nginx 配置
+- .dockerignore: 优化构建速度
+- railway.toml: Railway 配置文件

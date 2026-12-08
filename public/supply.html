@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商家合作 - 木行AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #F9F4E8;
+            color: #252321;
+            line-height: 1.6;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: rgba(249, 244, 232, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(37, 35, 33, 0.08);
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: 600;
+            color: #252321;
+        }
+
+        .nav-link {
+            color: #FF8900;
+            text-decoration: none;
+            font-size: 14px;
+            transition: opacity 0.3s;
+        }
+
+        .nav-link:hover {
+            opacity: 0.8;
+        }
+
+        /* 容器 */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+
+        /* 标题区 */
+        .hero {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 700;
+            color: #252321;
+            margin-bottom: 16px;
+        }
+
+        .hero .subtitle {
+            font-size: 16px;
+            color: rgba(37, 35, 33, 0.6);
+            margin-bottom: 24px;
+        }
+
+        .scroll-hint {
+            display: inline-block;
+            color: #FF8900;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 8px 20px;
+            border: 1px solid #FF8900;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .scroll-hint:hover {
+            background: #FF8900;
+            color: white;
+        }
+
+        /* 卡片区 */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 64px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(249, 244, 232, 0.6));
+            border: 1px solid rgba(37, 35, 33, 0.08);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(37, 35, 33, 0.12);
+            border-color: #FF8900;
+        }
+
+        .card-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #FF8900, #FFA940);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #252321;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: rgba(37, 35, 33, 0.7);
+            line-height: 1.8;
+        }
+
+        /* 表单区 */
+        .form-section {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 2px 12px rgba(37, 35, 33, 0.08);
+        }
+
+        .form-section h2 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #252321;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #252321;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid rgba(37, 35, 33, 0.2);
+            border-radius: 8px;
+            font-size: 14px;
+            color: #252321;
+            background: #F9F4E8;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #FF8900;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* 产品列表 */
+        .products-list {
+            margin: 32px 0;
+        }
+
+        .product-item {
+            background: #F9F4E8;
+            border: 1px solid rgba(37, 35, 33, 0.1);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .product-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .product-number {
+            font-size: 14px;
+            font-weight: 600;
+            color: #FF8900;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: rgba(37, 35, 33, 0.5);
+            cursor: pointer;
+            font-size: 20px;
+            padding: 4px 8px;
+            transition: color 0.3s;
+        }
+
+        .remove-btn:hover {
+            color: #FF8900;
+        }
+
+        .product-fields {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 12px;
+        }
+
+        .add-product-btn {
+            width: 100%;
+            padding: 12px;
+            background: white;
+            border: 2px dashed rgba(37, 35, 33, 0.2);
+            border-radius: 8px;
+            color: #FF8900;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-product-btn:hover {
+            border-color: #FF8900;
+            background: rgba(255, 137, 0, 0.05);
+        }
+
+        /* 提交按钮 */
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: #FF8900;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 32px;
+        }
+
+        .submit-btn:hover {
+            background: #E67700;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 137, 0, 0.3);
+        }
+
+        .submit-btn:disabled {
+            background: rgba(37, 35, 33, 0.3);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* 成功提示 */
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+            border: 1px solid #4CAF50;
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            margin-top: 32px;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-message h3 {
+            font-size: 24px;
+            color: #2E7D32;
+            margin-bottom: 12px;
+        }
+
+        .success-message p {
+            font-size: 14px;
+            color: rgba(37, 35, 33, 0.7);
+            margin-bottom: 20px;
+        }
+
+        .continue-btn {
+            padding: 10px 24px;
+            background: white;
+            border: 1px solid #4CAF50;
+            border-radius: 20px;
+            color: #2E7D32;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .continue-btn:hover {
+            background: #4CAF50;
+            color: white;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .product-fields {
+                grid-template-columns: 1fr;
+            }
+
+            .form-section {
+                padding: 24px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="brand">木行AI</div>
+        <a href="/" class="nav-link">返回商城 →</a>
+    </nav>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 标题区 -->
+        <div class="hero">
+            <h1>商家合作申请</h1>
+            <p class="subtitle">寻找优质供应商，共建平台生态</p>
+            <a href="#form" class="scroll-hint">立即申请 ↓</a>
+        </div>
+
+        <!-- 说明卡片 -->
+        <div class="cards">
+            <div class="card">
+                <div class="card-icon">✓</div>
+                <h3>稳定供货</h3>
+                <p>提供稳定的货源渠道，确保库存充足，售后响应及时</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <h3>优质价格</h3>
+                <p>一手货源，价格优势明显，支持批量采购优惠</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">★</div>
+                <h3>多样服务</h3>
+                <p>支持多种商品类型，提供定制化解决方案</p>
+            </div>
+        </div>
+
+        <!-- 表单区 -->
+        <div class="form-section" id="form">
+            <h2>提交供货信息</h2>
+
+            <div class="form-group">
+                <label>联系方式 *</label>
+                <input type="text" id="contact" placeholder="请输入微信号、QQ 或手机号" required>
+            </div>
+
+            <div class="form-group">
+                <label>供货说明（选填）</label>
+                <textarea id="description" placeholder="简要描述您的供货优势、服务范围等"></textarea>
+            </div>
+
+            <div class="products-list" id="productsList">
+                <label style="display: block; margin-bottom: 16px;">产品列表 *</label>
+                <!-- 产品项将动态添加到这里 -->
+            </div>
+
+            <button type="button" class="add-product-btn" onclick="addProduct()">+ 添加产品</button>
+
+            <button type="submit" class="submit-btn" onclick="submitForm()">提交申请</button>
+
+            <div class="success-message" id="successMessage">
+                <h3>✓ 提交成功</h3>
+                <p>我们已收到您的申请，将在 24 小时内与您联系</p>
+                <button class="continue-btn" onclick="resetForm()">继续提交</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let productCount = 0;
+        const MAX_PRODUCTS = 30;
+
+        // 初始化：添加第一个产品
+        window.onload = function() {
+            addProduct();
+        };
+
+        // 添加产品
+        function addProduct() {
+            if (productCount >= MAX_PRODUCTS) {
+                alert('最多添加 30 个产品');
+                return;
+            }
+
+            productCount++;
+            const productsList = document.getElementById('productsList');
+
+            const productItem = document.createElement('div');
+            productItem.className = 'product-item';
+            productItem.id = `product-${productCount}`;
+
+            productItem.innerHTML = `
+                <div class="product-item-header">
+                    <span class="product-number">产品 ${productCount}</span>
+                    <button type="button" class="remove-btn" onclick="removeProduct(${productCount})" ${productCount === 1 ? 'style="display:none"' : ''}>×</button>
+                </div>
+                <div class="product-fields">
+                    <input type="text" placeholder="产品名称/规格" required>
+                    <input type="text" placeholder="报价" required>
+                </div>
+            `;
+
+            productsList.appendChild(productItem);
+        }
+
+        // 删除产品
+        function removeProduct(id) {
+            const productItem = document.getElementById(`product-${id}`);
+            if (productItem) {
+                productItem.remove();
+                productCount--;
+                updateProductNumbers();
+            }
+        }
+
+        // 更新产品编号
+        function updateProductNumbers() {
+            const items = document.querySelectorAll('.product-item');
+            items.forEach((item, index) => {
+                const numberSpan = item.querySelector('.product-number');
+                if (numberSpan) {
+                    numberSpan.textContent = `产品 ${index + 1}`;
+                }
+            });
+        }
+
+        // 提交表单
+        function submitForm() {
+            const contact = document.getElementById('contact').value.trim();
+
+            if (!contact) {
+                alert('请填写联系方式');
+                return;
+            }
+
+            const products = document.querySelectorAll('.product-item');
+            let hasEmptyProduct = false;
+
+            products.forEach(item => {
+                const inputs = item.querySelectorAll('input');
+                inputs.forEach(input => {
+                    if (!input.value.trim()) {
+                        hasEmptyProduct = true;
+                    }
+                });
+            });
+
+            if (hasEmptyProduct) {
+                alert('请填写完整的产品信息');
+                return;
+            }
+
+            // 显示成功提示
+            document.getElementById('successMessage').classList.add('show');
+
+            // 滚动到成功提示
+            document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 重置表单
+        function resetForm() {
+            document.getElementById('contact').value = '';
+            document.getElementById('description').value = '';
+            document.getElementById('productsList').innerHTML = '';
+            productCount = 0;
+            addProduct();
+            document.getElementById('successMessage').classList.remove('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+// 木行小店 前台主题
+// 奶油白 #F9F4E8 / 炭笔黑 #252321 / 活力橙 #FF8900
+// 只作用于 web_shop（前台），web_admin 不受影响
+
+$shop-cream: #F9F4E8;
+$shop-ink: #252321;
+$shop-orange: #FF8900;
+
+:root {
+  --shop-cream: #{$shop-cream};
+  --shop-ink: #{$shop-ink};
+  --shop-orange: #{$shop-orange};
+}
+
+html,
+body,
+#app {
+  background-color: $shop-cream;
+  color: $shop-ink;
+}
+
+a {
+  color: $shop-orange;
+}
+
+// 顶部导航
+header {
+  background-color: $shop-cream;
+
+  .header .header-title {
+    color: $shop-ink;
+  }
+}
+
+.top-nav .header-btn {
+  color: $shop-ink;
+
+  &:hover,
+  &.active {
+    color: $shop-orange;
+  }
+}
+
+// 卡片：奶油白底 + 细边，避免与页面糊成一片
+.mu-card {
+  background-color: $shop-cream !important;
+  color: $shop-ink;
+  border: 1px solid rgba(37, 35, 33, 0.08);
+}
+
+.mu-card-title,
+.mu-card-text,
+.mu-card-media {
+  color: $shop-ink;
+}
+
+// Muse 强调色（modifyVars 生效时的兜底）
+.mu-primary-color {
+  background-color: $shop-orange !important;
+}
+
+.mu-primary-text-color {
+  color: $shop-orange !important;
+}
+
+.mu-button.primary,
+.mu-button.mu-primary-color,
+.mu-raised-button.mu-primary-color {
+  background-color: $shop-orange !important;
+  color: #fff !important;
+}
+
+.mu-button.primary .mu-button-wrapper,
+.mu-button.mu-primary-color .mu-button-wrapper {
+  color: #fff !important;
+}
+
+.mu-button.primary:hover,
+.mu-button.mu-primary-color:hover {
+  background-color: darken($shop-orange, 6%) !important;
+}
+
+.mu-button.flat.primary,
+.mu-button.flat.mu-primary-color,
+.mu-button.text.primary {
+  background-color: transparent !important;
+  color: $shop-orange !important;
+}
+
+// 输入框
+.mu-input__focus,
+.mu-text-field-focus-line,
+.mu-input-line-focus {
+  color: $shop-orange !important;
+  background-color: $shop-orange !important;
+}
+
+.mu-text-field-label {
+  color: rgba(37, 35, 33, 0.56);
+}
+
+// 下拉 / 弹层
+.mu-menu,
+.mu-popover,
+.mu-dialog,
+.mu-dialog-body,
+.mu-dialog-title-bar {
+  background-color: $shop-cream !important;
+  color: $shop-ink !important;
+}
+
+.mu-item.is-selected,
+.mu-tab-active,
+.mu-bottom-item-active {
+  color: $shop-orange !important;
+}
+
+.mu-tabs {
+  background-color: transparent;
+}
+
+.mu-tab-link-highlight {
+  background-color: $shop-orange !important;
+}
+
+// 查询按钮等主要操作
+.record-input-btn {
+  background-color: $shop-orange !important;
+  color: #fff !important;
+}
+
+.mu-chip {
+  color: #fff;
+}
+
+// 表格
+.list-select table {
+  color: $shop-ink;
+
+  th {
+    color: $shop-ink;
+  }
+}
+
+// 底部导航
+.mu-bottom-nav {
+  background-color: $shop-cream !important;
+}
+
+// 价格
+.money,
+.price,
+.price-mobile,
+.money-total .money,
+.confirm-item .money {
+  color: $shop-orange;
+}
+
+// 页脚
+footer .text > * {
+  color: $shop-ink;
+}

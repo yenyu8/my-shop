@@ -1,0 +1,109 @@
+name: card-system
+
+# 用法：
+#   cp .env.docker .env          # 先在宿主机生成 .env
+#   docker compose up -d --build
+#   docker compose exec php composer install
+#   docker compose exec php php artisan key:generate
+#   docker compose exec php php artisan migrate --seed
+#   docker compose run --rm node  # 前端构建（需要 profile: build）
+# 访问 http://localhost:8080 ，后台 http://localhost:8080/admin
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: card-mysql
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+08:00
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: card
+      TZ: Asia/Shanghai
+    volumes:
+      - mysql-data:/var/lib/mysql
+    # 需要宿主机用 Navicat 等工具直连时打开（33306 避免与本机 MySQL 冲突）
+    # ports:
+    #   - "33306:3306"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -proot --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+    networks:
+      - cardnet
+
+  php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    image: card-system-php:8.2
+    container_name: card-php
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    working_dir: /var/www
+    environment:
+      TZ: Asia/Shanghai
+    volumes:
+      - ./:/var/www
+    # php-fpm 不对外暴露端口，只给 nginx 用
+    networks:
+      - cardnet
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: card-nginx
+    restart: unless-stopped
+    depends_on:
+      - php
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - cardnet
+
+  # 前端构建：默认不启动，用 `docker compose run --rm node` 或
+  # `docker compose --profile build run --rm node` 触发。
+  # 输出落到宿主机 public/dist 和 resources/views/*.blade.php。
+  node:
+    image: node:22-bookworm-slim
+    container_name: card-node
+    profiles:
+      - build
+    working_dir: /var/www
+    environment:
+      TZ: Asia/Shanghai
+      npm_config_fund: "false"
+      npm_config_audit: "false"
+    volumes:
+      - ./:/var/www
+      # npm 的 node_modules 放在 Linux 卷里，避免 Windows 挂载盘上
+      # 创建大量软链（.bin）导致 npm ci 极慢或失败
+      - node-modules-root:/var/www/node_modules
+      - node-modules-admin:/var/www/web_admin/node_modules
+      - node-modules-shop:/var/www/web_shop/node_modules
+    command: sh -c "npm ci && npm run build"
+    networks:
+      - cardnet
+
+volumes:
+  mysql-data:
+    name: card-system-mysql-data
+  node-modules-root:
+    name: card-system-node-modules-root
+  node-modules-admin:
+    name: card-system-node-modules-admin
+  node-modules-shop:
+    name: card-system-node-modules-shop
+
+networks:
+  cardnet:
+    name: card-system-net
+    driver: bridge
