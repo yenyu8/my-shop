@@ -3,9 +3,8 @@
 .env
 .env.example
 docker-compose.yml
-docker/php/
-docker/mysql/
-!docker/nginx/
+docker/php
+docker/mysql
 .claude/
 node_modules/
 vendor/
