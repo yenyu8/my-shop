@@ -3,7 +3,6 @@
 .env
 .env.example
 docker-compose.yml
-docker/
 .claude/
 node_modules/
 vendor/
