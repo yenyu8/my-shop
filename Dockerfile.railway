@@ -1,7 +1,6 @@
-# Railway 部署用的 Dockerfile（PHP + Nginx 合并）
 FROM php:8.1-fpm
 
-# 安装系统依赖
+# 安装系统依赖和 Nginx
 RUN apt-get update && apt-get install -y \
     git \
     curl \
@@ -23,49 +22,58 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 # 设置工作目录
 WORKDIR /var/www/html
 
-# 复制项目文件
+# 先复制 composer 文件（利用缓存）
+COPY composer.json composer.lock ./
+
+# 安装依赖（无需 dev 依赖）
+RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist
+
+# 复制所有项目文件
 COPY . .
 
-# 安装 Laravel 依赖
-RUN composer install --no-dev --optimize-autoloader
+# 完成 composer 安装
+RUN composer dump-autoload --optimize
+
+# 创建基本的 .env 文件（避免 artisan 报错）
+RUN cp .env.example .env || echo "APP_NAME=Shop\nAPP_ENV=production\nAPP_KEY=\nAPP_DEBUG=false" > .env
 
 # 设置权限
-RUN chown -R www-data:www-data /var/www/html \
-    && chmod -R 755 /var/www/html/storage \
-    && chmod -R 755 /var/www/html/bootstrap/cache
+RUN mkdir -p storage/framework/{sessions,views,cache} \
+    && mkdir -p storage/logs \
+    && mkdir -p bootstrap/cache \
+    && chown -R www-data:www-data /var/www/html \
+    && chmod -R 755 storage bootstrap/cache
 
 # 复制 Nginx 配置
 COPY docker/nginx/railway.conf /etc/nginx/sites-available/default
 
-# 复制 Supervisor 配置（同时运行 PHP-FPM 和 Nginx）
-RUN echo '[supervisord]\n\
-nodaemon=true\n\
-\n\
-[program:php-fpm]\n\
-command=/usr/local/sbin/php-fpm\n\
-autostart=true\n\
-autorestart=true\n\
-stdout_logfile=/dev/stdout\n\
-stdout_logfile_maxbytes=0\n\
-stderr_logfile=/dev/stderr\n\
-stderr_logfile_maxbytes=0\n\
-\n\
-[program:nginx]\n\
-command=/usr/sbin/nginx -g "daemon off;"\n\
-autostart=true\n\
-autorestart=true\n\
-stdout_logfile=/dev/stdout\n\
-stdout_logfile_maxbytes=0\n\
-stderr_logfile=/dev/stderr\n\
-stderr_logfile_maxbytes=0' > /etc/supervisor/conf.d/supervisord.conf
+# 创建 Supervisor 配置
+COPY <<'EOF' /etc/supervisor/conf.d/supervisord.conf
+[supervisord]
+nodaemon=true
+user=root
 
-# Laravel 优化
-RUN php artisan config:cache || true \
-    && php artisan route:cache || true \
-    && php artisan view:cache || true
+[program:php-fpm]
+command=/usr/local/sbin/php-fpm
+autostart=true
+autorestart=true
+stdout_logfile=/dev/stdout
+stdout_logfile_maxbytes=0
+stderr_logfile=/dev/stderr
+stderr_logfile_maxbytes=0
 
-# 暴露端口
+[program:nginx]
+command=/usr/sbin/nginx -g "daemon off;"
+autostart=true
+autorestart=true
+stdout_logfile=/dev/stdout
+stdout_logfile_maxbytes=0
+stderr_logfile=/dev/stderr
+stderr_logfile_maxbytes=0
+EOF
+
+# 暴露端口（Railway 会用环境变量 PORT）
 EXPOSE 8080
 
-# 启动 Supervisor（同时运行 PHP-FPM 和 Nginx）
+# 启动命令
 CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]
