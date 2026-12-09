@@ -1,4 +1,4 @@
-FROM php:8.1-fpm
+FROM php:8.2-fpm
 
 # 安装系统依赖和 Nginx
 RUN apt-get update && apt-get install -y \
