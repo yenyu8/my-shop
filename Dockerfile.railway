@@ -25,8 +25,9 @@ WORKDIR /var/www/html
 # 先复制 composer 文件（利用缓存）
 COPY composer.json composer.lock ./
 
-# 安装依赖（无需 dev 依赖）
-RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist
+# 安装依赖（忽略平台检查 + 允许 root）
+ENV COMPOSER_ALLOW_SUPERUSER=1
+RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --ignore-platform-req=php
 
 # 复制所有项目文件
 COPY . .
